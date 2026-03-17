@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Andressa Nassar | Fisioterapia & Osteopatia Premium</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- GSAP & Plugins -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            aqua: '#E8F3F1',   // Verde Água Suave (Background principal)
+                            teal: '#407076',   // Verde Azulado (Acento)
+                            deep: '#1D3B3E',   // Verde Escuro (Texto e Contraste)
+                            sage: '#8AA399',   // Verde Sálvia
+                            white: '#FFFFFF',
+                            glass: 'rgba(232, 243, 241, 0.8)'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['Syne', 'sans-serif'],
+                        body: ['Plus Jakarta Sans', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #E8F3F1; /* Verde Água */
+            color: #1D3B3E;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .glass-header {
+            background: rgba(232, 243, 241, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(64, 112, 118, 0.1);
+        }
+
+        .bento-card {
+            background: #FFFFFF;
+            border: 1px solid rgba(64, 112, 118, 0.05);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 10px 40px rgba(29, 59, 62, 0.03);
+        }
+
+        .bento-card:hover {
+            border-color: #407076;
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px rgba(29, 59, 62, 0.08);
+        }
+
+        .hero-shape {
+            background: radial-gradient(circle at top right, rgba(64, 112, 118, 0.1) 0%, transparent 60%);
+        }
+
+        .btn-teal {
+            background: #407076;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .btn-teal:hover {
+            background: #1D3B3E;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(64, 112, 118, 0.2);
+        }
+
+        .map-container {
+            filter: grayscale(0.2) contrast(1.1);
+            border-radius: 2rem;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 glass-header">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex flex-col">
+                <span class="font-display font-bold text-xl tracking-tighter text-brand-deep">ANDRESSA NASSAR</span>
+                <span class="text-[9px] tracking-[0.3em] uppercase text-brand-teal font-semibold">Fisioterapia & Osteopatia</span>
+            </div>
+            
+            <div class="hidden md:flex gap-10 text-[11px] font-bold uppercase tracking-widest text-brand-deep/70">
+                <a href="#sobre" class="hover:text-brand-teal transition">A Clínica</a>
+                <a href="#servicos" class="hover:text-brand-teal transition">Tratamentos</a>
+                <a href="#localizacao" class="hover:text-brand-teal transition">Localização</a>
+            </div>
+
+            <a href="https://wa.me/5551993393453" target="_blank" class="btn-teal px-7 py-3 rounded-full text-[10px] font-bold uppercase tracking-widest">
+                Agendar Consulta
+            </a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 hero-shape overflow-hidden">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-12 items-center relative z-10">
+            <div class="hero-content">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 mb-8 rounded-full bg-brand-teal/10 border border-brand-teal/20">
+                    <span class="text-brand-teal text-[10px] uppercase font-bold tracking-widest">Excelência em Reabilitação</span>
+                </div>
+                <h1 class="text-6xl md:text-8xl font-display font-bold leading-[1.1] mb-8 text-brand-deep tracking-tight">
+                    Equilíbrio que <br> <span class="text-brand-teal italic">gera vida.</span>
+                </h1>
+                <p class="text-lg text-brand-deep/70 max-w-lg mb-12 leading-relaxed font-light">
+                    Transforme sua saúde física através da união entre a precisão da <strong>Osteopatia</strong> e a eficácia da <strong>Fisioterapia Esportiva</strong> no coração de Porto Alegre.
+                </p>
+                <div class="flex flex-wrap gap-6">
+                    <a href="https://wa.me/5551993393453" class="btn-teal px-10 py-5 rounded-full font-bold text-xs uppercase tracking-widest">
+                        Iniciar Tratamento
+                    </a>
+                    <div class="flex items-center gap-4 border-l border-brand-teal/20 pl-6">
+                        <span class="text-brand-deep font-bold text-xl">5.0</span>
+                        <div class="text-[10px] uppercase font-bold tracking-tighter leading-none opacity-60">Avaliações<br>no Google</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative reveal">
+                <div class="aspect-[4/5] rounded-[5rem] overflow-hidden border-[1px] border-brand-teal/10 shadow-2xl relative">
+                    <img src="https://images.unsplash.com/photo-1519824145371-296894a0daa9?auto=format&fit=crop&q=80&w=1000" alt="Clínica Andressa Nassar" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-brand-teal/10 mix-blend-multiply"></div>
+                </div>
+                <!-- Float Card -->
+                <div class="absolute -bottom-10 -right-10 md:right-0 bg-white p-10 rounded-[3rem] shadow-xl max-w-[280px] reveal">
+                    <p class="text-brand-teal font-bold text-2xl leading-none">Auxiliadora</p>
+                    <p class="text-brand-deep/60 text-xs mt-3 uppercase tracking-widest">Localização Privilegiada</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Bento Grid -->
+    <section id="servicos" class="py-32 container mx-auto px-6">
+        <div class="max-w-3xl mb-24 reveal text-center mx-auto">
+            <h2 class="text-brand-teal text-xs font-bold uppercase tracking-[0.4em] mb-4">Tratamentos</h2>
+            <h3 class="text-5xl font-display font-bold text-brand-deep">Abordagem Integrativa</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <!-- Osteopatia -->
+            <div class="md:col-span-8 bento-card rounded-[4rem] p-12 flex flex-col justify-end relative overflow-hidden reveal min-h-[450px]">
+                <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&q=80&w=800" class="absolute inset-0 w-full h-full object-cover opacity-10" alt="Osteopatia">
+                <div class="relative z-10">
+                    <span class="text-brand-teal text-xs font-bold uppercase mb-4 block tracking-widest">Especialidade</span>
+                    <h4 class="text-4xl font-display font-bold mb-4">Osteopatia Clínica</h4>
+                    <p class="text-brand-deep/60 max-w-md leading-relaxed">Foco em restaurar a função do corpo através da terapia manual, agindo sobre dores crônicas, enxaquecas e problemas posturais.</p>
+                </div>
+            </div>
+
+            <!-- Fisioterapia -->
+            <div class="md:col-span-4 bento-card rounded-[4rem] p-12 bg-brand-teal text-white reveal flex flex-col justify-between">
+                <div class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-width="1.5"/></svg>
+                </div>
+                <div>
+                    <h4 class="text-2xl font-display font-bold mb-3">Fisioterapia Esportiva</h4>
+                    <p class="text-white/70 text-sm leading-relaxed">Reabilitação acelerada e prevenção para que você nunca pare sua evolução física.</p>
+                </div>
+            </div>
+
+            <!-- Prevenção -->
+            <div class="md:col-span-4 bento-card rounded-[4rem] p-12 reveal">
+                <h4 class="text-xl font-bold mb-4 text-brand-teal">Check-up Biomecânico</h4>
+                <p class="text-brand-deep/60 text-sm">Análise completa do movimento para prevenir lesões futuras e otimizar a performance do dia a dia.</p>
+            </div>
+
+            <!-- Wellness -->
+            <div class="md:col-span-8 bento-card rounded-[4rem] p-12 flex items-center gap-12 reveal">
+                <div class="hidden sm:block w-32 h-32 rounded-full bg-brand-aqua flex-shrink-0">
+                    <img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&q=80&w=200" class="w-full h-full object-cover rounded-full" alt="Cuidado">
+                </div>
+                <div>
+                    <h4 class="text-2xl font-display font-bold text-brand-deep mb-2">Atendimento Personalizado</h4>
+                    <p class="text-brand-deep/60 leading-relaxed">Sessões individuais focadas em você. Sem pressa, com ciência e atenção total.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Map & Localization -->
+    <section id="localizacao" class="py-32 bg-white/40">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div class="reveal">
+                    <h2 class="text-brand-teal text-xs font-bold uppercase tracking-[0.4em] mb-4">Localização</h2>
+                    <h3 class="text-5xl font-display font-bold mb-10 text-brand-deep">Onde a cura <br><span class="text-brand-teal">encontra o conforto.</span></h3>
+                    
+                    <div class="space-y-8">
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-aqua flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-brand-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            </div>
+                            <div>
+                                <p class="font-bold text-brand-deep">Endereço Principal</p>
+                                <p class="text-brand-deep/60">Avenida Mariland, 777 - Sala 602</p>
+                                <p class="text-brand-deep/60 italic text-sm">Auxiliadora, Porto Alegre - RS</p>
+                            </div>
+                        </div>
+
+                        <div class="flex gap-6">
+                            <div class="w-12 h-12 rounded-2xl bg-brand-aqua flex items-center justify-center flex-shrink-0">
+                                <svg class="w-6 h-6 text-brand-teal" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            </div>
+                            <div>
+                                <p class="font-bold text-brand-deep">Contato</p>
+                                <p class="text-brand-deep/60">(51) 99339-3453</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <a href="https://www.google.com/maps/dir//Andressa+Nassar+-+Fisioterapia+e+Osteopatia" target="_blank" class="mt-12 inline-block border-b-2 border-brand-teal text-brand-teal font-bold py-2 tracking-widest text-xs uppercase hover:text-brand-deep hover:border-brand-deep transition-all">
+                        Abrir no Google Maps →
+                    </a>
+                </div>
+
+                <div class="map-container shadow-2xl reveal h-[500px]">
+                    <!-- Google Maps Embed -->
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3458.629339466548!2d-51.196901823522274!3d-30.01878893049185!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x951979b947c6152b%3A0xc696c1615d6f46d!2sAv.%20Mariland%2C%20777%20-%20Auxiliadora%2C%20Porto%20Alegre%20-%20RS%2C%2090440-191!5e0!3m2!1spt-BR!2sbr!4v1710500000000!5m2!1spt-BR!2sbr" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="py-32 px-6">
+        <div class="container mx-auto max-w-5xl bg-brand-deep rounded-[5rem] p-16 md:p-24 text-center text-brand-aqua relative overflow-hidden reveal">
+            <div class="relative z-10">
+                <h2 class="text-5xl md:text-7xl font-display font-bold mb-10 italic">O seu bem-estar não <br>pode esperar.</h2>
+                <a href="https://wa.me/5551993393453" class="bg-brand-teal text-white px-12 py-6 rounded-full font-bold uppercase tracking-widest hover:scale-105 transition-transform duration-300 shadow-xl inline-block">
+                    Agendar minha avaliação
+                </a>
+            </div>
+            <!-- Decorative light -->
+            <div class="absolute -top-32 -left-32 w-96 h-96 bg-brand-teal/20 rounded-full blur-[100px]"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-16 border-t border-brand-teal/10">
+        <div class="container mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-8">
+            <div>
+                <span class="font-display font-bold text-xl text-brand-deep tracking-tighter">ANDRESSA NASSAR</span>
+                <p class="text-brand-deep/40 text-[10px] uppercase tracking-widest mt-2">Fisioterapeuta e Osteopata</p>
+            </div>
+            
+            <div class="flex gap-8 text-[10px] font-bold uppercase tracking-widest text-brand-deep/60">
+                <a href="#" class="hover:text-brand-teal transition">Instagram</a>
+                <a href="#" class="hover:text-brand-teal transition">WhatsApp</a>
+                <a href="#" class="hover:text-brand-teal transition">Agendamento</a>
+            </div>
+            
+            <p class="text-brand-deep/40 text-[9px] uppercase tracking-[0.2em] text-center md:text-right">
+                Porto Alegre - RS | 2025 <br>
+                Clínica de Especialidades
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Entrance
+        window.addEventListener('load', () => {
+            gsap.from(".hero-content > *", {
+                y: 50,
+                opacity: 0,
+                duration: 1.5,
+                stagger: 0.2,
+                ease: "power4.out"
+            });
+        });
+
+        // Scroll Reveals
+        gsap.utils.toArray(".reveal").forEach((elem) => {
+            gsap.from(elem, {
+                scrollTrigger: {
+                    trigger: elem,
+                    start: "top 85%",
+                },
+                y: 30,
+                opacity: 0,
+                duration: 1.2,
+                ease: "expo.out"
+            });
+        });
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
